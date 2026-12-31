@@ -1,0 +1,24 @@
+{
+  "_nota": "Contrasenas con PBKDF2-SHA256: cada cuenta tiene su sal y su numero de iteraciones. Usa el generador que esta al pie de la pantalla de entrada para crear nuevas lineas. 'admin': true da acceso a la seccion Usuarios.",
+  "usuarios": {
+    "admin": {
+      "nombre": "Admin",
+      "sal": "5c9dd50146e2e05af43fd32c78f4051a",
+      "iter": 210000,
+      "hash": "6c6c5907805b13d5f8e533924762bd78a5301811c706d4a3b1ca3614248a6cf5",
+      "admin": true
+    },
+    "demo": {
+      "nombre": "Demo",
+      "sal": "348b67fc6ba9a82cf4ee5564e8612657",
+      "iter": 210000,
+      "hash": "2c40fa9372429cef8e6932fc5dffa73b0d3ca79d593cbd470560c42cedb6c204"
+    },
+    "invitado": {
+      "nombre": "Invitado",
+      "sal": "7ca21bb5a153d4e23f194350582d278c",
+      "iter": 210000,
+      "hash": "5510eb8c75fd6543751a1bb80f32be25e8bbb87fe73637fc365f1e0e6e24b0cc"
+    }
+  }
+}

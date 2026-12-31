@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cochinito — Metas de ahorro</title>
+<meta name="claude:search" content="Aplicacion de metas de ahorro en tema oscuro con acento naranja, al estilo de una app fintech: tarjeta con degradado y el ahorro total, accesos circulares por meta con anillo de avance, lista de movimientos, panel con grafica de area, medallas y una boveda de la que si se puede retirar. Cada meta se muestra como una alcancia 3D que se llena. Acceso por usuario y contrasena.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/estilos.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        noche:'#050B14', carbon:'#0A1724', humo:'#122636', linea:'#1B3346',
+        acento:'#22D3EE', acento2:'#67E8F9', ambar:'#F5A524',
+        verde:'#34D399', rosa:'#F43F5E', nieve:'#E6F1F8', ceniza:'#7A93A8'
+      },
+      fontFamily: { sans:['Manrope','ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','sans-serif'] }
+    }
+  }
+};
+</script>
+</head>
+<body class="bg-noche font-sans text-nieve antialiased">
+
+<!-- ============================ LOGIN ============================ -->
+<section id="login" class="relative z-10 grid min-h-dvh place-items-center px-5 py-8">
+  <div class="w-full max-w-[390px]">
+    <div class="mx-auto mb-1 w-36" id="pigLogin"></div>
+    <h1 class="text-center text-3xl font-extrabold tracking-tight">Cochinito</h1>
+    <p class="mt-1 text-center text-sm text-ceniza">Tus metas de ahorro, una alcancía a la vez.</p>
+
+    <div class="mt-6 rounded-[1.75rem] bg-carbon p-6 shadow-[0_30px_70px_-30px_rgba(0,0,0,.9)]">
+      <div class="mb-5 flex gap-1 rounded-2xl bg-humo p-1">
+        <button id="tabEntrar" class="flex-1 rounded-xl py-2 text-sm font-bold">Entrar</button>
+        <button id="tabCrear"  class="flex-1 rounded-xl py-2 text-sm font-bold">Crear cuenta</button>
+      </div>
+      <p id="avisoLogin" class="mb-4 hidden rounded-xl border-l-4 border-acento bg-acento/15 px-3 py-2 text-sm font-semibold"></p>
+      <form id="formLogin" action="#" method="post" class="space-y-3">
+        <div>
+          <label for="inUsuario" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ceniza">Usuario</label>
+          <input id="inUsuario" autocomplete="username" spellcheck="false" placeholder="demo"
+                 class="w-full rounded-xl border-2 border-humo bg-humo px-3.5 py-2.5 text-nieve outline-none transition placeholder:text-ceniza/60 focus:border-acento">
+        </div>
+        <div>
+          <label for="inClave" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ceniza">Contraseña</label>
+          <input id="inClave" type="password" autocomplete="current-password" placeholder="••••••••"
+                 class="w-full rounded-xl border-2 border-humo bg-humo px-3.5 py-2.5 text-nieve outline-none transition placeholder:text-ceniza/60 focus:border-acento">
+        </div>
+        <div id="grupoClave2" hidden>
+          <label for="inClave2" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ceniza">Repetir contraseña</label>
+          <input id="inClave2" type="password" autocomplete="new-password" placeholder="••••••••"
+                 class="w-full rounded-xl border-2 border-humo bg-humo px-3.5 py-2.5 text-nieve outline-none transition placeholder:text-ceniza/60 focus:border-acento">
+        </div>
+        <label class="flex cursor-pointer items-center gap-2 pt-1 text-xs text-ceniza">
+          <input id="inRecordar" type="checkbox" checked class="h-4 w-4 accent-acento">
+          Mantener la sesión abierta en este equipo
+        </label>
+        <button id="btnEnviar" type="submit"
+                class="!mt-5 w-full rounded-2xl bg-acento py-3 font-extrabold text-[#04121A] shadow-[0_12px_28px_-10px_rgba(34,211,238,.6)] transition active:scale-[.985]">Entrar</button>
+      </form>
+      <p id="pieLogin" class="mt-4 text-center text-xs text-ceniza"></p>
+
+      <details class="mt-4 border-t border-white/10 pt-3">
+        <summary class="cursor-pointer list-none text-xs font-bold text-ceniza">⚙ Generar hash para el archivo de usuarios</summary>
+        <div class="mt-3 flex gap-2">
+          <input id="genUser" placeholder="usuario" spellcheck="false" class="min-w-0 flex-1 rounded-lg border-2 border-humo bg-humo px-2.5 py-1.5 text-sm text-nieve outline-none placeholder:text-ceniza/60 focus:border-acento">
+          <input id="genPass" placeholder="contraseña" spellcheck="false" class="min-w-0 flex-1 rounded-lg border-2 border-humo bg-humo px-2.5 py-1.5 text-sm text-nieve outline-none placeholder:text-ceniza/60 focus:border-acento">
+          <button id="btnGen" type="button" class="shrink-0 rounded-lg bg-acento px-3 py-1.5 text-sm font-bold text-[#04121A]">Generar</button>
+        </div>
+        <p id="genOut" class="mt-2 break-all rounded-lg bg-humo px-3 py-2 font-mono text-[11px] leading-relaxed text-ceniza">Aquí aparece la línea lista para pegar en datos/usuarios.json</p>
+      </details>
+    </div>
+    <p class="mt-4 text-center text-xs text-ceniza/80">Las cuentas creadas aquí viven solo en este navegador.</p>
+  </div>
+</section>
+
+<!-- ============================= APP ============================= -->
+<div id="app" hidden class="relative z-10 flex h-dvh">
+
+  <!-- ---------- barra lateral ---------- -->
+  <aside class="relative hidden shrink-0 py-3 pl-3 lg:block">
+    <div id="barraLat" class="sinbarra relative flex h-full flex-col overflow-y-auto rounded-[1.5rem] border border-linea bg-carbon p-3 transition-[width] duration-200">
+
+      <button id="btnPlegar" title="Plegar el menú"
+              class="sticky -right-3 top-0 z-10 -mb-6 self-end grid h-6 w-6 place-items-center rounded-full border border-linea bg-humo text-[11px] text-ceniza transition hover:text-nieve">‹</button>
+
+      <div class="flex items-center gap-2.5 rounded-2xl bg-humo p-2.5">
+        <div class="w-9 shrink-0" id="pigHeader"></div>
+        <div class="lateral-txt min-w-0 flex-1">
+          <p class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[.14em] text-ceniza">Mi cochinito
+            <span id="rolAdmin" hidden class="rounded bg-acento px-1.5 py-px text-[9px] font-extrabold tracking-normal text-[#04121A]">ADMIN</span></p>
+          <p id="saludo" class="truncate text-sm font-extrabold">Hola</p>
+        </div>
+      </div>
+
+      <nav id="nav" class="mt-3 space-y-1"></nav>
+
+      <div class="lateral-txt mt-5 flex items-center justify-between px-2">
+        <p class="text-[10px] font-bold uppercase tracking-[.14em] text-ceniza">Mis metas</p>
+        <button id="btnNuevaLat" title="Nueva meta"
+                class="grid h-6 w-6 place-items-center rounded-lg bg-humo text-sm text-ceniza transition hover:text-nieve">+</button>
+      </div>
+      <div id="navMetas" class="mt-1.5 space-y-0.5"></div>
+
+      <div id="cajaCta" class="lateral-txt mt-auto rounded-2xl bg-humo p-3 pt-3">
+        <p id="ctaTitulo" class="text-sm font-extrabold">¡Vamos!</p>
+        <p id="ctaTexto" class="mt-1 text-[11px] leading-snug text-ceniza">Crea tu primera meta y empieza a llenar el cochinito.</p>
+      </div>
+      <button id="btnNueva" class="mt-2.5 w-full shrink-0 rounded-2xl bg-acento py-2.5 text-sm font-extrabold text-[#04121A] transition active:scale-[.97]">
+        <span class="lateral-txt">+ Nueva meta</span><span class="solo-plegado">+</span></button>
+
+      <div class="mt-2 shrink-0 space-y-0.5 border-t border-linea pt-2">
+        <button id="btnRespaldo" class="flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-sm font-bold text-ceniza transition hover:text-nieve">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-humo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><ellipse cx="12" cy="7" rx="8" ry="3"/></svg></span>
+          <span class="lateral-txt">Mis datos</span></button>
+        <button id="btnSalir" class="flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-sm font-bold text-ceniza transition hover:text-nieve">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-humo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h10"/></svg></span>
+          <span class="lateral-txt">Salir</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ---------- contenido ---------- -->
+  <main class="flex min-w-0 flex-1 flex-col">
+    <header class="flex shrink-0 items-center gap-3 border-b border-white/5 px-5 py-4">
+      <div class="w-9 shrink-0 lg:hidden" id="pigMovil"></div>
+      <h1 id="tituloVista" class="mr-auto truncate text-xl font-extrabold">Inicio</h1>
+      <button id="btnDatosMovil" class="rounded-xl bg-humo px-3 py-1.5 text-xs font-bold text-ceniza transition hover:text-nieve lg:hidden">Datos</button>
+      <button id="btnNuevaTop" class="rounded-xl bg-acento px-4 py-2 text-sm font-extrabold text-[#04121A] transition active:scale-95 lg:hidden">+ Nueva meta</button>
+    </header>
+
+    <div id="panelScroll" class="min-h-0 flex-1 overflow-y-auto px-5 py-5 pb-24 lg:pb-6">
+
+      <!-- ===== Inicio ===== -->
+      <section data-panel="inicio" class="mx-auto max-w-5xl space-y-5">
+        <div class="grid gap-5 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <div class="relative overflow-hidden rounded-[1.75rem] border border-linea bg-carbon p-6">
+            <div class="pointer-events-none absolute -top-24 right-0 h-56 w-56 rounded-full bg-acento/10 blur-2xl"></div>
+            <div class="relative flex items-center gap-3">
+              <div class="min-w-0 flex-1">
+                <p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-ceniza">Ahorro total</p>
+                <p id="heroTotal" class="mt-1.5 text-4xl font-extrabold tracking-tight text-acento sm:text-5xl">$0</p>
+                <p id="heroSub" class="mt-1.5 text-sm text-ceniza">Crea tu primera meta</p>
+                <div class="mt-5 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-humo">
+                  <div id="heroBarra" class="h-full rounded-full bg-acento transition-[width] duration-700" style="width:0"></div>
+                </div>
+              </div>
+              <div class="w-28 shrink-0 sm:w-36" id="pigHero"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4 xl:grid-cols-1">
+            <div class="rounded-2xl border border-linea bg-carbon p-5">
+              <p class="text-[10px] font-extrabold uppercase tracking-[.14em] text-ceniza">En metas</p>
+              <p id="statMetas" class="mt-1 text-2xl font-extrabold">$0</p>
+              <p class="mt-1 text-[11px] text-ceniza">🔒 Sólo visualización</p>
+            </div>
+            <button data-ir="boveda" class="rounded-2xl border border-acento/40 bg-carbon p-5 text-left transition hover:border-acento active:scale-[.97]">
+              <p class="text-[10px] font-extrabold uppercase tracking-[.14em] text-ceniza">Bóveda</p>
+              <p id="statBoveda" class="mt-1 text-2xl font-extrabold text-acento">$0</p>
+              <span id="btnRetirarBoveda" class="mt-1 inline-block text-[11px] font-bold text-acento underline underline-offset-2">Retirar →</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-[1.75rem] border border-linea bg-carbon p-5 sm:p-6">
+          <h2 class="mb-4 text-sm font-extrabold uppercase tracking-wider text-ceniza">Mis metas</h2>
+          <div id="filaMetas" class="sinbarra flex gap-5 overflow-x-auto pb-1"></div>
+        </div>
+
+        <div class="grid gap-5 xl:grid-cols-2">
+          <div class="rounded-[1.75rem] border border-linea bg-carbon p-5 sm:p-6">
+            <div class="flex gap-1 rounded-full bg-humo p-1 text-sm">
+              <button data-vista="ahorro"  class="flex-1 rounded-full py-1.5 font-bold transition">Ahorro</button>
+              <button data-vista="retiros" class="flex-1 rounded-full py-1.5 font-bold transition">Retiros</button>
+            </div>
+            <p id="darkRotulo" class="mt-5 text-center text-[10px] font-extrabold uppercase tracking-[.18em] text-ceniza">Ahorro acumulado</p>
+            <p id="darkTotal" class="mt-1 text-center text-3xl font-extrabold tracking-tight">$0</p>
+            <div id="grafica" class="mt-4"></div>
+            <div id="periodos" class="mt-3 flex justify-center gap-2 text-xs font-bold"></div>
+          </div>
+          <div class="rounded-[1.75rem] border border-linea bg-carbon p-5 sm:p-6">
+            <div class="mb-3 flex items-baseline justify-between">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-ceniza">Movimientos recientes</h2>
+              <button data-ir="movimientos" class="text-xs font-bold text-acento">Ver todos</button>
+            </div>
+            <div id="listaMov" class="space-y-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Metas ===== -->
+      <section data-panel="metas" hidden class="mx-auto max-w-5xl">
+        <div class="mb-4 flex items-center gap-3">
+          <p id="subMetas" class="mr-auto text-sm text-ceniza"></p>
+          <button id="btnUnirse" class="rounded-xl bg-humo px-3 py-1.5 text-xs font-bold text-ceniza transition hover:text-nieve">Entrar con código</button>
+          <button id="btnPausarTodas" class="rounded-xl bg-humo px-3 py-1.5 text-xs font-bold text-ceniza transition hover:text-nieve">Pausar todas</button>
+        </div>
+        <div id="rejillaMetas" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+
+        <div id="bloqueUnidas" hidden class="mt-8">
+          <h2 class="mb-1 text-sm font-extrabold uppercase tracking-wider text-ceniza">Compartidas conmigo</h2>
+          <p class="mb-4 text-xs text-ceniza">Metas de otras cuentas a las que entraste con un código. Puedes aportar, no retirar.</p>
+          <div id="rejillaUnidas" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+        </div>
+      </section>
+
+      <!-- ===== Bóveda ===== -->
+      <section data-panel="boveda" hidden class="mx-auto max-w-3xl space-y-5">
+        <div class="rounded-[1.75rem] border border-acento/40 bg-carbon p-7 text-center">
+          <p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-ceniza">Disponible para retirar</p>
+          <p id="bovTotal" class="mt-1 text-5xl font-extrabold tracking-tight text-acento">$0</p>
+          <p class="mt-2 text-sm text-ceniza">Aquí llega el dinero de cada meta cumplida.</p>
+        </div>
+        <div id="bovCaja" class="rounded-[1.75rem] border border-linea bg-carbon p-5 sm:p-6"></div>
+        <div id="bovAportes" class="rounded-[1.75rem] border border-linea bg-carbon p-5 sm:p-6"></div>
+        <div class="rounded-[1.75rem] border border-linea bg-carbon p-5 sm:p-6">
+          <h2 class="mb-3 text-sm font-extrabold uppercase tracking-wider text-ceniza">Movimientos de la bóveda</h2>
+          <div id="bovLista"></div>
+        </div>
+      </section>
+
+      <!-- ===== Medallas ===== -->
+      <section data-panel="medallas" hidden class="mx-auto max-w-5xl">
+        <p id="subMedallas" class="mb-4 text-sm text-ceniza"></p>
+        <div id="medallas" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+      </section>
+
+      <!-- ===== Usuarios (sólo administrador) ===== -->
+      <section data-panel="usuarios" hidden class="mx-auto max-w-4xl space-y-5">
+        <div class="rounded-[1.75rem] border border-acento/30 bg-carbon p-5">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-acento">Sobre este rol</h2>
+          <p class="mt-2 text-sm leading-snug text-ceniza">El rol sale de <code class="text-nieve">datos/usuarios.json</code>, que es un archivo público, y todo corre en el navegador de cada quien. Esto sirve para <strong class="text-nieve">ordenar el trabajo</strong>, no para proteger nada: cualquiera con el repositorio puede darse el rol. Una barrera de verdad necesita que un servidor decida quién puede qué.</p>
+        </div>
+        <div id="listaUsuarios" class="space-y-3"></div>
+      </section>
+
+      <!-- ===== Movimientos ===== -->
+      <section data-panel="movimientos" hidden class="mx-auto max-w-3xl">
+        <p id="subMov" class="mb-4 text-sm text-ceniza"></p>
+        <div id="listaTodo" class="rounded-[1.75rem] border border-linea bg-carbon p-5 sm:p-6"></div>
+      </section>
+    </div>
+  </main>
+
+  <nav id="navMovil" class="fixed inset-x-0 bottom-0 z-50 flex gap-1 border-t border-white/5 bg-carbon px-2 py-1.5 lg:hidden"></nav>
+</div>
+
+<div id="modales"></div>
+<div id="confeti" class="conf pointer-events-none fixed inset-0 z-[99] overflow-hidden"></div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

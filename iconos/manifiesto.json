@@ -1,0 +1,5 @@
+{
+  "_como": "Cada entrada apunta a un archivo Lottie (.json) de esta misma carpeta. Al tener al menos una, el selector de iconos de la app muestra la categoria 'Animados'. Si la lista queda vacia, la app sigue igual con los emojis.",
+  "_ejemplo": { "id": "ahorro", "nombre": "Ahorro", "archivo": "ahorro.json" },
+  "iconos": []
+}

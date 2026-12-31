@@ -1,0 +1,139 @@
+/* ============================================================
+   Estilos propios. Todo lo demás lo pone Tailwind.
+   ============================================================ */
+[hidden]{display:none!important}          /* gana a display:grid/flex de las utilidades */
+:root{--tinta:#050B14;--ambar:#F5A524}      /* los usa el respaldo SVG del cochinito */
+
+body{background:#050B14}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(58vw 40vw at 86% -10%,rgba(34,211,238,.14),transparent 62%),
+             radial-gradient(50vw 38vw at 0% 106%,rgba(245,165,36,.08),transparent 64%)}
+
+/* ------------------------------------------------------------
+   Orden de capas. El lienzo 3D tiene que ir ARRIBA del velo del
+   modal: el cochinito del detalle se dibuja en ese lienzo, y si
+   queda por debajo sólo se ve el hueco que reservó su ranura.
+   Sólo pinta dentro del recorte de cada ranura visible, y cuando
+   hay un modal abierto únicamente dibuja el de adentro, así que
+   estar arriba no tapa nada.
+     10  contenido        70  velo del modal
+     50  barra inferior   80  lienzo 3D
+                          99  confeti
+   ------------------------------------------------------------ */
+#lienzo3d{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:80}
+.sinbarra::-webkit-scrollbar{display:none}
+.sinbarra{scrollbar-width:none}
+
+/* ---------- confeti ---------- */
+.conf i{position:absolute;width:9px;height:14px;border-radius:2px;animation:caeconf linear forwards}
+@keyframes caeconf{to{transform:translateY(108vh) rotate(760deg);opacity:.15}}
+
+/* ============================================================
+   Íconos animados propios (SVG + CSS, sin dependencias).
+   Cada pieza lleva su clase; el <svg> hereda el color del texto.
+   ============================================================ */
+.ic{width:100%;height:100%;display:block;overflow:visible}
+.ic *{transform-box:fill-box;transform-origin:center}
+
+@keyframes icBote{0%,100%{transform:translateY(0)}45%{transform:translateY(-14%)}}
+@keyframes icGira{to{transform:rotate(360deg)}}
+@keyframes icLate{0%,100%{transform:scale(1)}18%{transform:scale(1.16)}34%{transform:scale(.97)}52%{transform:scale(1.08)}}
+@keyframes icVuela{0%{transform:translate(-26%,10%)}70%{transform:translate(16%,-8%)}100%{transform:translate(26%,-14%);opacity:0}}
+@keyframes icEstela{0%{stroke-dashoffset:34;opacity:0}30%{opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes icDibuja{0%{stroke-dashoffset:var(--l)}70%,100%{stroke-dashoffset:0}}
+@keyframes icAparece{0%,60%{transform:scale(0);opacity:0}80%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes icTapa{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-22%) rotate(-7deg)}}
+@keyframes icLlama{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(.55);opacity:.7}}
+@keyframes icDespega{0%,100%{transform:translateY(0)}50%{transform:translateY(-10%)}}
+@keyframes icBrillo{0%{transform:translateX(-140%)}55%,100%{transform:translateX(160%)}}
+@keyframes icBarra{0%{transform:scaleY(.15)}60%,100%{transform:scaleY(1)}}
+@keyframes icColumpio{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}}
+@keyframes icEntra{0%{transform:translateY(-120%);opacity:0}45%{transform:translateY(0);opacity:1}75%{transform:translateY(8%);opacity:1}100%{transform:translateY(8%);opacity:0}}
+@keyframes icPulso{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.45}}
+
+.ic-bote     {animation:icBote 1.6s ease-in-out infinite}
+.ic-gira     {animation:icGira 2.4s linear infinite}
+.ic-late     {animation:icLate 1.5s ease-in-out infinite}
+.ic-vuela    {animation:icVuela 2.4s ease-in infinite}
+.ic-estela   {stroke-dasharray:34;animation:icEstela 2.4s ease-in infinite}
+.ic-dibuja   {stroke-dasharray:var(--l);animation:icDibuja 2.6s ease-in-out infinite}
+.ic-aparece  {animation:icAparece 2.6s ease-out infinite}
+.ic-tapa     {animation:icTapa 2s cubic-bezier(.3,1.5,.5,1) infinite}
+.ic-llama    {transform-origin:top center;animation:icLlama .35s ease-in-out infinite}
+.ic-despega  {animation:icDespega 1.8s ease-in-out infinite}
+.ic-brillo   {animation:icBrillo 2.6s ease-in-out infinite}
+.ic-barra    {transform-origin:bottom center;animation:icBarra 2.2s ease-out infinite}
+.ic-columpio {transform-origin:top center;animation:icColumpio 2s ease-in-out infinite}
+.ic-entra    {animation:icEntra 2.2s ease-in infinite}
+.ic-pulso    {animation:icPulso 1.8s ease-out infinite}
+.ic-d2{animation-delay:.18s}
+.ic-d3{animation-delay:.36s}
+
+/* ============================================================
+   Barra lateral: ancha con texto, o plegada a sólo íconos.
+   ============================================================ */
+#barraLat{width:15rem}
+#barraLat .solo-plegado{display:none}
+#barraLat.plegado{width:4.75rem}
+#barraLat.plegado .lateral-txt{display:none}
+#barraLat.plegado .solo-plegado{display:inline}
+#barraLat.plegado #btnPlegar{transform:rotate(180deg)}
+#barraLat.plegado #nav button,
+#barraLat.plegado #navMetas button,
+#barraLat.plegado #btnRespaldo,
+#barraLat.plegado #btnSalir{justify-content:center;padding-left:0;padding-right:0}
+#barraLat.plegado .ficha{justify-content:center;padding-left:0;padding-right:0}
+
+#barraLat > #cajaCta{margin-top:auto}
+#barraLat.plegado #btnPlegar{transform:rotate(180deg) translateY(0)}
+#navMetas button{min-height:2.25rem}
+
+/* ============================================================
+   Alcancía isométrica (adaptada del loader de Uiverse).
+   El montón de monedas se traslada; todo lo demás está quieto.
+   ============================================================ */
+.alcancia{width:100%;aspect-ratio:1/1}
+.alcancia svg{display:block;width:100%;height:100%;overflow:visible}
+
+.monton{transform:translateY(160px);transition:transform .95s cubic-bezier(.22,1,.36,1)}
+.cara{fill:var(--tono)}
+.monedas ellipse{fill:#fff;fill-opacity:.22}
+.monedas ellipse:nth-child(odd){fill-opacity:.3}
+
+.borde{fill:none;stroke:var(--tono);stroke-width:2.4;stroke-opacity:.9}
+.canto{fill:none;stroke:var(--tono);stroke-width:1.2;stroke-opacity:.25}
+.aro{fill:none;stroke:var(--tono);stroke-width:1.4;stroke-opacity:.3}
+.aro1{animation:alcAro 4s ease-in-out infinite}
+.aro2{stroke-opacity:.16;animation:alcAro 4s ease-in-out infinite .5s}
+@keyframes alcAro{0%,100%{translate:0 0}50%{translate:0 7px}}
+
+.luz0{stop-color:var(--tono);stop-opacity:0}
+.luz1{stop-color:var(--tono);stop-opacity:.3}
+
+.chispa{fill:var(--tono);animation:alcChispa 4s ease-in-out infinite}
+.ch1{fill-opacity:.75}
+.ch2{fill-opacity:.5;animation-delay:.6s}
+.ch3{fill:#fff;fill-opacity:.8;animation-delay:1.2s}
+@keyframes alcChispa{0%,100%{translate:0 16px;opacity:.25}50%{translate:0 6px;opacity:1}}
+
+.umbral{animation:alcUmbral 4s ease-in-out infinite}
+@keyframes alcUmbral{0%,100%{stop-opacity:.18}50%{stop-opacity:.45}}
+
+/* al tope: copete de monedas y un latido en el borde */
+.copete{opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.copete ellipse{fill:var(--tono)}
+.copete ellipse:nth-child(even){fill:#fff;fill-opacity:.35}
+.alcancia.lleno .copete{opacity:1;transform:translateY(0)}
+.alcancia.lleno .borde{animation:alcLatido 2.2s ease-in-out infinite}
+@keyframes alcLatido{0%,100%{stroke-opacity:.9;stroke-width:2.4}50%{stroke-opacity:1;stroke-width:3.4}}
+
+/* la moneda que entra al abonar */
+.entrante{opacity:0}
+.entrante ellipse{fill:var(--tono)}
+.alcancia.cae .entrante{animation:alcEntra .9s cubic-bezier(.45,0,.75,.4) forwards}
+@keyframes alcEntra{
+  0%{opacity:1;transform:translateY(-54px) scaleY(.6)}
+  70%{opacity:1;transform:translateY(0) scaleY(1)}
+  100%{opacity:0;transform:translateY(10px) scaleY(.8)}}
+.alcancia.cae .borde{animation:alcGolpe .5s ease-out}
+@keyframes alcGolpe{0%{stroke-width:2.4}40%{stroke-width:4.5;stroke-opacity:1}100%{stroke-width:2.4}}
